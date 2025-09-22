@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Healing Self-Care Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e6e6e6;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            transition: all 0.8s ease;
+            overflow-x: hidden;
+        }
+        
+        body.blue-bg {
+            background: linear-gradient(135deg, #1a3a5f 0%, #0f2a4d 100%);
+        }
+        
+        .portal-container {
+            width: 100%;
+            max-width: 900px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .healing-button {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #f0f0f0;
+            border: none;
+            border-radius: 50px;
+            padding: 25px 60px;
+            font-size: 2.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .healing-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+        }
+        
+        .healing-button:active {
+            transform: translateY(2px);
+        }
+        
+        .healing-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: 0.5s;
+        }
+        
+        .healing-button:hover::before {
+            left: 100%;
+        }
+        
+        .quote {
+            color: #b8b8b8;
+            font-size: 1.4rem;
+            margin-bottom: 40px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+            opacity: 0.9;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .feature {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 15px;
+            width: 250px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .feature:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .feature i {
+            font-size: 2.5rem;
+            color: #6a11cb;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .feature:hover i {
+            color: #ff4b2b;
+            transform: scale(1.2);
+        }
+        
+        .feature h3 {
+            color: #f0f0f0;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .feature:hover h3 {
+            color: #ff4b2b;
+        }
+        
+        .feature p {
+            color: rgba(230, 230, 230, 0.8);
+            font-size: 1rem;
+        }
+
+        .healing-content {
+            display: none;
+            width: 100%;
+            background: #1e1e2e;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            margin-top: 30px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .healing-content.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #f0f0f0;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .intro {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #2d2d44;
+            border-radius: 10px;
+            border-left: 5px solid #6a11cb;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        h2 {
+            color: #6a11cb;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3a3a5a;
+            display: flex;
+            align-items: center;
+        }
+        
+        h2 i {
+            margin-right: 10px;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+            color: #d0d0d0;
+        }
+        
+        .content-quote {
+            padding: 20px;
+            background: linear-gradient(135deg, #2d2d44 0%, #3a3a5a 100%);
+            border-radius: 10px;
+            margin: 25px 0;
+            font-style: italic;
+            position: relative;
+            border-left: 5px solid #2575fc;
+            color: #e6e6e6;
+        }
+        
+        .content-quote:before {
+            content: """;
+            font-size: 4rem;
+            color: #2575fc;
+            position: absolute;
+            top: -15px;
+            left: 10px;
+            opacity: 0.3;
+        }
+        
+        .healing-types {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .healing-card {
+            flex: 1;
+            min-width: 250px;
+            background: #2d2d44;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border-top: 4px solid #6a11cb;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .healing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            border-top: 4px solid #ff4b2b;
+        }
+        
+        .healing-card h3 {
+            color: #6a11cb;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .healing-card:hover h3 {
+            color: #ff4b2b;
+        }
+        
+        .healing-card h3 i {
+            margin-right: 10px;
+        }
+        
+        .conclusion {
+            padding: 25px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+        
+        .conclusion h2 {
+            color: white;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #6a11cb;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .therapy-section {
+            margin: 40px 0;
+            padding: 30px;
+            background: linear-gradient(135deg, #2d2d44 0%, #3a3a5a 100%);
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .therapy-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .thought-input {
+            width: 100%;
+            min-height: 120px;
+            padding: 15px;
+            border: 2px solid #6a11cb;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            resize: vertical;
+            transition: border-color 0.3s;
+            background: #2d2d44;
+            color: #e6e6e6;
+        }
+        
+        .thought-input:focus {
+            outline: none;
+            border-color: #2575fc;
+            box-shadow: 0 0 0 3px rgba(37, 117, 252, 0.2);
+        }
+        
+        .therapy-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(37, 117, 252, 0.4);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 75, 43, 0.4);
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: 0.5s;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .explosion-container {
+            position: relative;
+            height: 300px;
+            margin-top: 30px;
+            border: 2px dashed #6a11cb;
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #2d2d44;
+        }
+        
+        .thought-bubble {
+            position: absolute;
+            background: #3a3a5a;
+            padding: 15px;
+            border-radius: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+            max-width: 200px;
+            text-align: center;
+            font-size: 1rem;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.5s ease;
+            color: #e6e6e6;
+        }
+        
+        .explosion-animation {
+            animation: explode 1.5s ease-out forwards;
+        }
+        
+        @keyframes explode {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            10% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(0);
+                opacity: 0;
+            }
+        }
+        
+        .therapy-instructions {
+            margin-top: 20px;
+            padding: 15px;
+            background: #2d2d44;
+            border-radius: 10px;
+            font-size: 1rem;
+        }
+        
+        .therapy-instructions h3 {
+            color: #6a11cb;
+            margin-bottom: 10px;
+        }
+        
+        .therapy-instructions ul {
+            margin-left: 20px;
+            color: #d0d0d0;
+        }
+        
+        .therapy-instructions li {
+            margin-bottom: 8px;
+        }
+        
+        /* Asteroid particles */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            opacity: 0;
+            z-index: 1000;
+        }
+        
+        @keyframes particle-animation {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(0) rotate(0deg);
+            }
+            20% {
+                opacity: 1;
+                transform: translate(var(--x1), var(--y1)) scale(1) rotate(calc(var(--r) * 1deg));
+            }
+            80% {
+                opacity: 1;
+                transform: translate(var(--x2), var(--y2)) scale(1) rotate(calc(var(--r) * 2deg));
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--x3), var(--y3)) scale(0.5) rotate(calc(var(--r) * 3deg));
+            }
+        }
+        
+        /* Cursor follower */
+        .cursor-follower {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 75, 43, 0.5);
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 9999;
+            transition: width 0.3s, height 0.3s, background 0.3s;
+            mix-blend-mode: difference;
+        }
+        
+        .cursor-follower.active {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 75, 43, 0.8);
+        }
+        
+        /* Success message popup */
+        .success-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s ease;
+        }
+        
+        .success-popup.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .success-content {
+            background: #2d2d44;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+            transform: scale(0.8);
+            transition: transform 0.5s ease;
+            color: #e6e6e6;
+        }
+        
+        .success-popup.active .success-content {
+            transform: scale(1);
+        }
+        
+        .success-content h2 {
+            color: #6a11cb;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            border: none;
+        }
+        
+        .success-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #d0d0d0;
+        }
+        
+        .close-popup {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s;
+        }
+        
+        .close-popup:hover {
+            color: #ff4b2b;
+        }
+        
+        .bubble-container {
+            position: relative;
+            height: 200px;
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.7;
+            animation: float 6s infinite ease-in-out;
+            cursor: pointer;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(10deg);
+            }
+        }
+        
+        /* Full screen bubble explosion */
+        .fullscreen-bubbles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+        
+        .healing-bubble {
+            position: fixed;
+            border-radius: 50%;
+            background: rgba(76, 175, 80, 0.2);
+            border: 2px solid rgba(76, 175, 80, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 0 15px rgba(76, 175, 80, 0.3);
+            transition: transform 0.3s;
+            animation: floatBubble 15s infinite ease-in-out;
+            overflow: hidden;
+            pointer-events: auto;
+        }
+        
+        .healing-bubble:hover {
+            transform: scale(1.1);
+        }
+        
+        .healing-bubble::before {
+            content: 'Pop me';
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 12px;
+            font-weight: bold;
+            text-align: center;
+            position: absolute;
+            width: 100%;
+        }
+        
+        @keyframes floatBubble {
+            0%, 100% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-20px) translateX(10px) rotate(5deg);
+            }
+            50% {
+                transform: translateY(-10px) translateX(-15px) rotate(-3deg);
+            }
+            75% {
+                transform: translateY(10px) translateX(15px) rotate(2deg);
+            }
+        }
+        
+        .message-bubble {
+            position: fixed;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 15px;
+            max-width: 200px;
+            text-align: center;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transform: scale(0);
+            pointer-events: none;
+            z-index: 1001;
+            font-weight: 600;
+            color: #1a1a2e;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+        }
+        
+        .message-bubble.show {
+            animation: messageAppear 2.5s forwards;
+        }
+        
+        @keyframes messageAppear {
+            0% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            20% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            80% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .healing-button {
+                font-size: 1.8rem;
+                padding: 20px 40px;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .healing-card {
+                min-width: 100%;
+            }
+            
+            .therapy-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .success-content {
+                padding: 30px 20px;
+            }
+            
+            .success-content h2 {
+                font-size: 1.7rem;
+            }
+            
+            .success-content p {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cursor-follower"></div>
+    <div class="fullscreen-bubbles" id="fullscreenBubbles"></div>
+    
+    <!-- Success Popup -->
+    <div class="success-popup" id="successPopup">
+        <div class="success-content">
+            <button class="close-popup" id="closePopup">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2>Yes! You did it!</h2>
+            <p>So proud of you. You are healing. Love ❤</p>
+            <div class="bubble-container" id="bubbleContainer"></div>
+        </div>
+    </div>
+    
+    <div class="portal-container">
+        <button class="healing-button" id="healButton">
+            <i class="fas fa-heart"></i> Heal Yourself
+        </button>
+        
+        <p class="quote">"Healing is a journey of self-discovery, where each step reveals more of who you truly are."</p>
+        
+        <div class="features">
+            <div class="feature">
+                <i class="fas fa-brain"></i>
+                <h3>Mindful Release</h3>
+                <p>Let go of thoughts that no longer serve you</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-balance-scale"></i>
+                <h3>Emotional Balance</h3>
+                <p>Find your center amidst life's challenges</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-seedling"></i>
+                <h3>Personal Growth</h3>
+                <p>Transform struggles into strengths</p>
+            </div>
+        </div>
+        
+        <div class="healing-content" id="healingContent">
+            <header>
+                <h1>The Many Paths to Healing</h1>
+                <p class="subtitle">Understanding how we heal differently and honoring every journey</p>
+            </header>
+            
+            <div class="content">
+                <div class="intro">
+                    <p>Healing is not a one-size-fits-all process. It's as unique as our fingerprints, shaped by our experiences, personalities, and the very essence of who we are.</p>
+                </div>
+                
+                <!-- Thought Explosion Therapy Section -->
+                <div class="therapy-section">
+                    <h2><i class="fas fa-brain"></i> Thought Explosion Therapy</h2>
+                    <p>Release your thoughts and worries through this therapeutic exercise. Write down what's on your mind, then visually explode it away as a symbolic act of letting go.</p>
+                    
+                    <div class="therapy-container">
+                        <textarea class="thought-input" placeholder="Write your thoughts here... whatever is weighing on your mind. Let it all out."></textarea>
+                        
+                        <div class="therapy-buttons">
+                            <button class="btn btn-primary" id="saveThought">
+                                <i class="fas fa-save"></i> Save Thought
+                            </button>
+                            <button class="btn btn-danger" id="explodeThought">
+                                <i class="fas fa-bomb"></i> Explode Thought
+                            </button>
+                        </div>
+                        
+                        <div class="explosion-container" id="explosionArea">
+                            <p>Your thought will appear here after you save it</p>
+                        </div>
+                        
+                        <div class="therapy-instructions">
+                            <h3>How This Helps:</h3>
+                            <ul>
+                                <li>Writing down thoughts can help externalize and objectify them</li>
+                                <li>The visual explosion represents releasing attachment to negative thoughts</li>
+                                <li>This symbolic act can create psychological distance from troubling ideas</li>
+                                <li>It's a mindfulness exercise that encourages letting go</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2><i class="fas fa-heart"></i> The Uniqueness of Healing</h2>
+                    <p>We live in a world that often tries to package healing into neat, predefined boxes. There are countless books, therapies, and well-meaning advice that suggest there's a "right" way to heal. But the truth is, healing doesn't follow a universal template. It's a deeply personal journey that looks different for everyone.</p>
+                    
+                    <p>If you don't fit into the predefined notions of how healing should look, that's not just okay—it's normal. Your path is yours alone, and comparing it to others' or trying to force yourself into someone else's idea of healing can actually slow down your progress.</p>
+                </div>
+                
+                <div class="content-quote">
+                    Healing is not about becoming who you were before. It's about becoming who you were meant to be all along.
+                </div>
+                
+                <div class="section">
+                    <h2><i class="fas fa-comments"></i> Silence vs. Expression</h2>
+                    <p>One of the most noticeable differences in healing styles is between those who process internally and those who need external expression. Some people heal through quiet reflection, turning inward to make sense of their experiences. They find solace in solitude and need time alone to process their emotions without external pressure.</p>
+                    
+                    <p>Others heal through talking—sharing their story repeatedly, sometimes with different people, sometimes with the same trusted confidants. This isn't because they're dwelling on the past, but because giving voice to their pain helps release its grip on them. By speaking about what hurts, they prevent it from festering inside and taking root in their psyche.</p>
+                    
+                    <p>Neither approach is superior. The quiet healer isn't avoiding their pain any more than the expressive healer is dwelling on it. They're simply using different tools from the same toolbox of recovery.</p>
+                </div>
+                
+                <div class="section">
+                    <h2><i class="fas fa-clock"></i> The Role of Time in Healing</h2>
+                    <p>Time is often called the great healer, and there's truth to this. But it's not just the passing of time that heals—it's what we do with that time. Healing requires both active work and passive allowance. We must actively process our emotions while also allowing ourselves the grace to heal at our own pace.</p>
+                    
+                    <p>Time provides perspective. What feels overwhelming today may feel manageable in six months. What seems like an insurmountable obstacle now might become a valuable lesson later. Time doesn't erase pain, but it does create space around it, making it easier to carry.</p>
+                </div>
+                
+                <div class="healing-types">
+                    <div class="healing-card">
+                        <h3><i class="fas fa-mountain"></i> The Solitary Healer</h3>
+                        <p>Finds strength in solitude, processes emotions internally, and often uses creative outlets like writing or art to express what they're feeling without needing to verbalize it to others.</p>
+                    </div>
+                    
+                    <div class="healing-card">
+                        <h3><i class="fas fa-users"></i> The Communal Healer</h3>
+                        <p>Thrives on connection, processes through conversation, and finds healing in sharing stories with others who can relate to their experiences.</p>
+                    </div>
+                    
+                    <div class="healing-card">
+                        <h3><i class="fas fa-hands-helping"></i> The Active Healer</h3>
+                        <p>Seeks solutions and practical steps, prefers therapy and self-help approaches, and feels empowered by having a plan for recovery.</p>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2><i class="fas fa-hands-helping"></i> Honoring Each Other's Journeys</h2>
+                    <p>When we understand that healing looks different for everyone, we become better supporters for those in pain. Instead of pushing our own methods onto others, we can ask what they need. Instead of judging someone for processing differently, we can appreciate that their path is right for them.</p>
+                    
+                    <p>If you're the type who needs to talk about your pain repeatedly, find people who can listen without judgment. If you're the type who processes quietly, give yourself permission to take the space you need without feeling pressured to share before you're ready.</p>
+                </div>
+                
+                <div class="conclusion">
+                    <h2><i class="fas fa-dove"></i> Embracing Your Path</h2>
+                    <p>Healing is not about reaching a destination where pain no longer exists. It's about building a relationship with your experiences where they no longer control you. It's about integration, not eradication.</p>
+                    
+                    <p>Your healing journey is valid whether it looks like talking constantly or sitting in silence. It's valid whether it takes weeks or years. It's valid whether it follows a known therapy model or is something you've created entirely for yourself.</p>
+                    
+                    <p>Trust your process. Honor your timing. And remember that healing isn't about becoming who you were before, but about becoming who you're meant to be after going through what you've experienced.</p>
+                </div>
+            </div>
+            
+            <footer>
+                <p>© 2023 Reflections on Healing | Remember: Your journey is unique and valid</p>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const healButton = document.getElementById('healButton');
+            const healingContent = document.getElementById('healingContent');
+            const thoughtInput = document.querySelector('.thought-input');
+            const saveButton = document.getElementById('saveThought');
+            const explodeButton = document.getElementById('explodeThought');
+            const explosionArea = document.getElementById('explosionArea');
+            const cursorFollower = document.querySelector('.cursor-follower');
+            const successPopup = document.getElementById('successPopup');
+            const closePopup = document.getElementById('closePopup');
+            const bubbleContainer = document.getElementById('bubbleContainer');
+            const fullscreenBubbles = document.getElementById('fullscreenBubbles');
+            
+            let currentThought = '';
+            let thoughtBubble = null;
+            let healingBubbles = [];
+            
+            // Positive messages for the bubbles
+            const positiveMessages = [
+                "You are enough just as you are",
+                "This too shall pass",
+                "You are stronger than you think",
+                "Every day is a new beginning",
+                "You matter",
+                "Your feelings are valid",
+                "Progress, not perfection",
+                "Be gentle with yourself",
+                "You are worthy of love and happiness",
+                "Healing is not linear",
+                "You've survived 100% of your bad days",
+                "This moment is temporary",
+                "You are not alone",
+                "Your best is good enough",
+                "It's okay to not be okay",
+                "You are capable of amazing things",
+                "Take one day at a time",
+                "You are braver than you believe",
+                "Your journey is unique and valuable",
+                "You deserve peace and joy"
+            ];
+            
+            // Create asteroid-like particles
+            function createParticles(x, y, count, color) {
+                for (let i = 0; i < count; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    
+                    // Random size and shape
+                    const size = Math.random() * 10 + 5;
+                    particle.style.width = `${size}px`;
+                    particle.style.height = `${size}px`;
+                    
+                    // Use provided color or random green
+                    const hue = color || (80 + Math.random() * 40); // Green range
+                    const saturation = 80 + Math.random() * 20;
+                    const lightness = 50 + Math.random() * 10;
+                    particle.style.background = `hsl(${hue}, ${saturation}%, ${lightness}%)`;
+                    
+                    // Random rotation and border radius for asteroid-like shapes
+                    particle.style.borderRadius = Math.random() > 0.5 ? '50%' : '30% 70% 70% 30% / 30% 30% 70% 70%';
+                    particle.style.transform = `rotate(${Math.random() * 360}deg)`;
+                    
+                    // Random animation values
+                    const angle = Math.random() * Math.PI * 2;
+                    const distance = 100 + Math.random() * 200;
+                    
+                    const x1 = Math.cos(angle) * (distance * 0.3);
+                    const y1 = Math.sin(angle) * (distance * 0.3);
+                    
+                    const x2 = Math.cos(angle) * (distance * 0.6);
+                    const y2 = Math.sin(angle) * (distance * 0.6);
+                    
+                    const x3 = Math.cos(angle) * distance;
+                    const y3 = Math.sin(angle) * distance;
+                    
+                    const r = Math.random() * 360;
+                    
+                    particle.style.setProperty('--x1', `${x1}px`);
+                    particle.style.setProperty('--y1', `${y1}px`);
+                    particle.style.setProperty('--x2', `${x2}px`);
+                    particle.style.setProperty('--y2', `${y2}px`);
+                    particle.style.setProperty('--x3', `${x3}px`);
+                    particle.style.setProperty('--y3', `${y3}px`);
+                    particle.style.setProperty('--r', r);
+                    
+                    // Position at the explosion center
+                    particle.style.left = `${x}px`;
+                    particle.style.top = `${y}px`;
+                    
+                    document.body.appendChild(particle);
+                    
+                    // Animate the particle
+                    particle.style.animation = `particle-animation ${1 + Math.random() * 1.5}s forwards`;
+                    
+                    // Remove after animation completes
+                    setTimeout(() => {
+                        if (particle.parentNode) {
+                            particle.parentNode.removeChild(particle);
+                        }
+                    }, 2000);
+                }
+            }
+            
+            // Create healing bubbles with messages
+            function createHealingBubbles(count) {
+                // Clear existing bubbles
+                healingBubbles.forEach(bubble => {
+                    if (bubble.parentNode) {
+                        bubble.parentNode.removeChild(bubble);
+                    }
+                });
+                healingBubbles = [];
+                
+                // Change background to blue
+                document.body.classList.add('blue-bg');
+                
+                for (let i = 0; i < count; i++) {
+                    const bubble = document.createElement('div');
+                    bubble.className = 'healing-bubble';
+                    
+                    // Random size between 40 and 80px
+                    const size = Math.random() * 40 + 40;
+                    bubble.style.width = `${size}px`;
+                    bubble.style.height = `${size}px`;
+                    
+                    // Random position
+                    const left = Math.random() * (window.innerWidth - size);
+                    const top = Math.random() * (window.innerHeight - size);
+                    bubble.style.left = `${left}px`;
+                    bubble.style.top = `${top}px`;
+                    
+                    // Random animation delay
+                    bubble.style.animationDelay = `${Math.random() * 5}s`;
+                    
+                    // Random green color variation
+                    const hue = 100 + Math.random() * 40; // Green range
+                    const saturation = 70 + Math.random() * 30;
+                    const lightness = 30 + Math.random() * 20;
+                    bubble.style.background = `rgba(${Math.random() * 50 + 50}, ${Math.random() * 100 + 100}, ${Math.random() * 50 + 50}, 0.2)`;
+                    bubble.style.borderColor = `rgba(${Math.random() * 50 + 100}, ${Math.random() * 100 + 100}, ${Math.random() * 50 + 100}, 0.5)`;
+                    
+                    // Add click event to bubble
+                    bubble.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        createMessageBubble(e.clientX, e.clientY);
+                        this.style.animation = 'none';
+                        this.style.transform = 'scale(0)';
+                        setTimeout(() => {
+                            if (this.parentNode) {
+                                this.parentNode.removeChild(this);
+                            }
+                        }, 300);
+                    });
+                    
+                    fullscreenBubbles.appendChild(bubble);
+                    healingBubbles.push(bubble);
+                }
+            }
+            
+            // Create message bubble when a bubble is clicked
+            function createMessageBubble(x, y) {
+                const messageBubble = document.createElement('div');
+                messageBubble.className = 'message-bubble';
+                
+                // Random positive message
+                const messageIndex = Math.floor(Math.random() * positiveMessages.length);
+                messageBubble.textContent = positiveMessages[messageIndex];
+                
+                // Bright colors for the message
+                const brightColors = [
+                    '#FF6B6B', '#FFD166', '#06D6A0', '#118AB2', '#EF476F',
+                    '#7209B7', '#3A86FF', '#FB5607', '#8338EC', '#FF006E'
+                ];
+                const colorIndex = Math.floor(Math.random() * brightColors.length);
+                messageBubble.style.background = brightColors[colorIndex];
+                messageBubble.style.color = '#FFFFFF';
+                messageBubble.style.fontWeight = 'bold';
+                messageBubble.style.textShadow = '1px 1px 2px rgba(0,0,0,0.5)';
+                
+                // Position at click location
+                messageBubble.style.left = `${x}px`;
+                messageBubble.style.top = `${y}px`;
+                
+                document.body.appendChild(messageBubble);
+                
+                // Show the message bubble
+                setTimeout(() => {
+                    messageBubble.classList.add('show');
+                }, 10);
+                
+                // Remove after animation
+                setTimeout(() => {
+                    if (messageBubble.parentNode) {
+                        messageBubble.parentNode.removeChild(messageBubble);
+                    }
+                }, 2500);
+            }
+            
+            // Create colorful bubbles
+            function createBubbles() {
+                bubbleContainer.innerHTML = '';
+                const colors = ['#ff4b2b', '#6a11cb', '#2575fc', '#ffcc00', '#00c9ff', '#ff416c', '#38ef7d'];
+                
+                for (let i = 0; i < 20; i++) {
+                    const bubble = document.createElement('div');
+                    bubble.className = 'bubble';
+                    
+                    // Random size between 20 and 60px
+                    const size = Math.random() * 40 + 20;
+                    bubble.style.width = `${size}px`;
+                    bubble.style.height = `${size}px`;
+                    
+                    // Random color from the array
+                    const colorIndex = Math.floor(Math.random() * colors.length);
+                    bubble.style.background = colors[colorIndex];
+                    
+                    // Random position
+                    const left = Math.random() * 80 + 10; // 10% to 90%
+                    const top = Math.random() * 80 + 10; // 10% to 90%
+                    bubble.style.left = `${left}%`;
+                    bubble.style.top = `${top}%`;
+                    
+                    // Random animation delay
+                    bubble.style.animationDelay = `${Math.random() * 3}s`;
+                    
+                    bubbleContainer.appendChild(bubble);
+                }
+            }
+            
+            // Show success popup
+            function showSuccessPopup() {
+                createBubbles();
+                successPopup.classList.add('active');
+            }
+            
+            // Close success popup
+            function closeSuccessPopup() {
+                successPopup.classList.remove('active');
+            }
+            
+            // Cursor movement tracking
+            document.addEventListener('mousemove', (e) => {
+                cursorFollower.style.left = `${e.clientX}px`;
+                cursorFollower.style.top = `${e.clientY}px`;
+                
+                // Change color of elements under cursor
+                const elements = document.elementsFromPoint(e.clientX, e.clientY);
+                
+                let isInteractive = false;
+                elements.forEach(el => {
+                    if (el.tagName === 'BUTTON' || el.tagName === 'TEXTAREA' || 
+                        el.classList.contains('feature') || el.classList.contains('healing-card')) {
+                        isInteractive = true;
+                    }
+                });
+                
+                if (isInteractive) {
+                    cursorFollower.classList.add('active');
+                } else {
+                    cursorFollower.classList.remove('active');
+                }
+            });
+            
+            // Heal button functionality
+            healButton.addEventListener('click', function(e) {
+                healingContent.classList.add('show');
+                document.body.classList.remove('blue-bg');
+                
+                // Create explosion effect
+                const rect = healButton.getBoundingClientRect();
+                const x = rect.left + rect.width / 2;
+                const y = rect.top + rect.height / 2;
+                createParticles(x, y, 30);
+                
+                // Scroll to content with smooth animation
+                setTimeout(() => {
+                    healingContent.scrollIntoView({ behavior: 'smooth' });
+                }, 300);
+            });
+            
+            // Save thought button functionality
+            saveButton.addEventListener('click', function(e) {
+                currentThought = thoughtInput.value.trim();
+                
+                if (currentThought === '') {
+                    alert('Please write something before saving.');
+                    return;
+                }
+                
+                // Create particle effect on button
+                const rect = saveButton.getBoundingClientRect();
+                const x = rect.left + rect.width / 2;
+                const y = rect.top + rect.height / 2;
+                createParticles(x, y, 15);
+                
+                // Clear previous thought bubble if exists
+                explosionArea.innerHTML = '';
+                
+                // Create new thought bubble
+                thoughtBubble = document.createElement('div');
+                thoughtBubble.className = 'thought-bubble';
+                thoughtBubble.textContent = currentThought;
+                
+                explosionArea.appendChild(thoughtBubble);
+                
+                // Animate the appearance of the thought bubble
+                setTimeout(() => {
+                    thoughtBubble.style.opacity = '1';
+                    thoughtBubble.style.transform = 'scale(1)';
+                }, 100);
+                
+                // Update explosion area message
+                explosionArea.querySelector('p')?.remove();
+            });
+            
+            // Explode thought button functionality
+            explodeButton.addEventListener('click', function(e) {
+                if (!thoughtBubble || currentThought === '') {
+                    alert('Please save a thought first before exploding.');
+                    return;
+                }
+                
+                // Create particle effect on button
+                const rect = explodeButton.getBoundingClientRect();
+                const x = rect.left + rect.width / 2;
+                const y = rect.top + rect.height / 2;
+                createParticles(x, y, 15);
+                
+                // Get position of thought bubble for explosion center
+                const bubbleRect = thoughtBubble.getBoundingClientRect();
+                const bubbleX = bubbleRect.left + bubbleRect.width / 2;
+                const bubbleY = bubbleRect.top + bubbleRect.height / 2;
+                
+                // Create massive explosion from the thought bubble
+                createParticles(bubbleX, bubbleY, 50);
+                
+                // Remove the main thought bubble
+                thoughtBubble.style.opacity = '0';
+                thoughtBubble.style.transform = 'scale(0)';
+                
+                // Create multiple smaller pieces for explosion effect
+                const words = currentThought.split(' ');
+                words.forEach(word => {
+                    if (word.trim() !== '') {
+                        createWordFragment(word);
+                    }
+                });
+                
+                // Clear the textarea
+                thoughtInput.value = '';
+                currentThought = '';
+                
+                // Fill screen with healing bubbles
+                createHealingBubbles(30);
+                
+                // Show success message after a short delay
+                setTimeout(() => {
+                    showSuccessPopup();
+                }, 1000);
+                
+                // Reset after animation
+                setTimeout(() => {
+                    explosionArea.innerHTML = '<p>Your thought has been released. Feel free to write another.</p>';
+                }, 2000);
+            });
+
+            function createWordFragment(word) {
+                const fragment = document.createElement('div');
+                fragment.className = 'thought-bubble explosion-animation';
+                fragment.textContent = word;
+                fragment.style.background = 'linear-gradient(135deg, #ffcc00 0%, #ff9900 100%)';
+                
+                // Random position for explosion
+                const tx = (Math.random() - 0.5) * 500; // translateX value
+                const ty = (Math.random() - 0.5) * 500; // translateY value
+                
+                fragment.style.setProperty('--tx', `${tx}px`);
+                fragment.style.setProperty('--ty', `${ty}px`);
+                
+                // Random slight delay for each fragment
+                fragment.style.animationDelay = `${Math.random() * 0.2}s`;
+                
+                explosionArea.appendChild(fragment);
+            }
+            
+            // Close popup when clicking the close button
+            closePopup.addEventListener('click', closeSuccessPopup);
+            
+            // Close popup when clicking outside the content
+            successPopup.addEventListener('click', function(e) {
+                if (e.target === successPopup) {
+                    closeSuccessPopup();
+                }
+            });
+            
+            // Add red color transformation on hover for interactive elements
+            const interactiveElements = document.querySelectorAll('button, .feature, .healing-card, textarea');
+            
+            interactiveElements.forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    el.style.transition = 'all 0.3s ease';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
